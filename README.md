@@ -72,17 +72,17 @@ Digits beyond these bounds would reflect floating-point rounding noise, not phys
 
 ## Build & run
 
-Pull the published image from Docker Hub:
+Pull the published image from the GitHub Container Registry:
 
 ```sh
-docker pull majkel89/astro-clock-exporter:latest
+docker pull ghcr.io/majkel89/astro-clock-exporter:latest
 docker run --rm -p 8080:8080 -v $PWD/AstroClockExporter.Api/config.yml:/app/config.yml:ro \
-  majkel89/astro-clock-exporter:latest
+  ghcr.io/majkel89/astro-clock-exporter:latest
 curl 'http://localhost:8080/metrics?location=warsaw'
 ```
 
 For reproducible deployments, pin to a specific version (e.g. `:v0.1.1`) or to an immutable digest — see the
-[tags on Docker Hub](https://hub.docker.com/r/majkel89/astro-clock-exporter/tags) and each GitHub Release's notes
+[package page on GitHub](https://github.com/majkel89/AstroClockExporter/pkgs/container/astro-clock-exporter) and each GitHub Release's notes
 for the published `sha256:...` digest.
 
 Or build locally:
@@ -154,14 +154,20 @@ docker image build \
   --file AstroClockExporter.Api/Dockerfile \
   --target runtime \
   --platform linux/amd64 \
-  --tag majkel89/astro-clock-exporter:latest \
+  --tag ghcr.io/majkel89/astro-clock-exporter:latest \
   .
 ```
 
 ## Publish docker image
 
-```shell
-docker tag majkel89/astro-clock-exporter:latest majkel89/astro-clock-exporter:0.1.3
-docker push majkel89/astro-clock-exporter:latest
-docker push majkel89/astro-clock-exporter:0.1.3
-```
+Images are published to the GitHub Container Registry (`ghcr.io/majkel89/astro-clock-exporter`) by the
+[`publish` workflow](.github/workflows/publish.yml) when a GitHub release is published. Nothing is pushed by hand.
+
+1. Merge to `main`, then create a GitHub release with a `vX.Y.Z` tag.
+2. A normal release publishes `:vX.Y.Z` and `:X.Y.Z`, plus `:latest` when it is GitHub's "Latest" release.
+3. A pre-release publishes the version tags only; `:latest` is untouched.
+4. For a backport, untick "Set as the latest release" and `:latest` stays where it is.
+
+The workflow signs in with the repository's `GITHUB_TOKEN`, so no secrets are needed. After the first publish, open the
+package page on GitHub (Packages, then Package settings) and set its visibility to public so `docker pull` works
+without a login.
