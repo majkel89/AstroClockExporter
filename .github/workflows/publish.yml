@@ -73,7 +73,7 @@ jobs:
           labels: |
             org.opencontainers.image.version=${{ github.event.release.tag_name }}
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: AstroClockExporter.Api/Dockerfile
