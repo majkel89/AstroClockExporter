@@ -17,12 +17,12 @@ jobs:
       minimalCoverage: '0.63'
 
     steps:
-      - uses: actions/checkout@main
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup .NET Core ${{ matrix.dotnet-version }}
-        uses: actions/setup-dotnet@main
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: ${{ matrix.dotnet-version }}
 
@@ -50,7 +50,7 @@ jobs:
         run: dotnet format --verify-no-changes
 
       - name: Archive code coverage results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: code-coverage-report
           path: AstroClockExporter.Tests/TestResults/*/coverage.cobertura.xml
