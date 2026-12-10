@@ -7,8 +7,16 @@ updates:
   - package-ecosystem: "docker"
     directory: "/AstroClockExporter.Api/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    ignore:
+      # The app targets .NET 10: stay on the 10.0 SDK image.
+      - dependency-name: "dotnet/sdk"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "nuget"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    ignore:
+      # Stay on the 10.0 line of the Microsoft packages.
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
